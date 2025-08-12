@@ -1,26 +1,68 @@
+/* CSS Variables */
+:root {
+    --primary-color: #0078d7;
+    --secondary-color: #005ea6;
+    --bg-color: #f0f8ff;
+    --font-family: Arial, sans-serif;
+}
+
+/* Global Styles */
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f0f8ff;
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
     display: flex;
     justify-content: center;
     align-items: center;
     height: 100vh;
+    margin: 0;
 }
+
+/* Container */
 .form-container {
     background-color: white;
     padding: 20px 30px;
     border-radius: 8px;
-    box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+    box-shadow: 0px 0px 15px rgba(0,0,0,0.1);
     width: 350px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
 }
+
+/* Decorative Pseudo-elements */
+.form-container::before,
+.form-container::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    animation: bounce 3s infinite;
+}
+.form-container::before {
+    top: -10px;
+    left: -10px;
+}
+.form-container::after {
+    bottom: -10px;
+    right: -10px;
+}
+
+/* Keyframes Animation */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* Form Styles */
 h2 {
     text-align: center;
     color: #333;
 }
 label {
     font-weight: bold;
-    display: block;
-    margin-top: 10px;
 }
 input, select, textarea {
     width: 100%;
@@ -28,18 +70,32 @@ input, select, textarea {
     margin-top: 5px;
     border-radius: 4px;
     border: 1px solid #ccc;
+    transition: border-color 0.3s ease;
 }
-button {
+input:focus, select:focus, textarea:focus {
+    border-color: var(--primary-color);
+}
+
+/* Button Animation */
+.animated-btn {
     margin-top: 15px;
-    width: 100%;
     padding: 10px;
-    background-color: #0078d7;
+    background-color: var(--primary-color);
     color: white;
     border: none;
     border-radius: 4px;
     cursor: pointer;
     font-size: 16px;
+    transition: background-color 0.4s ease, transform 0.3s ease;
 }
-button:hover {
-    background-color: #005ea6;
+.animated-btn:hover {
+    background-color: var(--secondary-color);
+    transform: scale(1.05);
+}
+
+/* Responsive Layout with Flexbox */
+@media (max-width: 500px) {
+    .form-container {
+        width: 90%;
+    }
 }
